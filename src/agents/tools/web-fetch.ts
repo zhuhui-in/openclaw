@@ -683,6 +683,17 @@ async function runWebFetch(params: WebFetchRuntimeParams): Promise<Record<string
   }
 }
 
+/**
+ * Public/CLI-friendly entrypoint for web fetch.
+ *
+ * This intentionally exposes the same core implementation used by the agent tool,
+ * but avoids the tool wrapper (schema, toolcall id, etc.) so it can be used by
+ * standalone scripts.
+ */
+export async function runWebFetchDirect(params: WebFetchRuntimeParams): Promise<Record<string, unknown>> {
+  return runWebFetch(params);
+}
+
 async function tryFirecrawlFallback(
   params: FirecrawlRuntimeParams & { url: string; extractMode: ExtractMode },
 ): Promise<{ text: string; title?: string } | null> {
